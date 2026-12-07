@@ -5,12 +5,14 @@ package dunedaq.druncschema.session_manager;
 import "druncschema/request_response.proto";
 import "druncschema/description.proto";
 import "druncschema/token.proto";
+import "druncschema/common.proto";
 
 service SessionManager {
   rpc describe          (Request) returns (Description) {}
   rpc list_all_sessions (Request) returns (AllActiveSessions) {}
   rpc list_all_configs  (Request) returns (AllConfigKeys) {}
   rpc load_session      (LoadSessionRequest) returns (LoadSessionResponse) {}
+  rpc send_log          (SendLogRequest) returns (SendLogResponse) {}
 }
 
 message ConfigKey {
