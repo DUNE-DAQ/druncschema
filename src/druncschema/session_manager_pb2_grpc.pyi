@@ -4,6 +4,7 @@ isort:skip_file
 """
 
 from collections import abc as _abc
+from druncschema import common_pb2 as _common_pb2
 from druncschema import description_pb2 as _description_pb2
 from druncschema import request_response_pb2 as _request_response_pb2
 from druncschema import session_manager_pb2 as _session_manager_pb2
@@ -37,6 +38,7 @@ class SessionManagerStub:
     list_all_sessions: _grpc.UnaryUnaryMultiCallable[_request_response_pb2.Request, _session_manager_pb2.AllActiveSessions]
     list_all_configs: _grpc.UnaryUnaryMultiCallable[_request_response_pb2.Request, _session_manager_pb2.AllConfigKeys]
     load_session: _grpc.UnaryUnaryMultiCallable[_session_manager_pb2.LoadSessionRequest, _session_manager_pb2.LoadSessionResponse]
+    send_log: _grpc.UnaryUnaryMultiCallable[_common_pb2.SendLogRequest, _common_pb2.SendLogResponse]
 
 @_typing.type_check_only
 class SessionManagerAsyncStub(SessionManagerStub):
@@ -45,6 +47,7 @@ class SessionManagerAsyncStub(SessionManagerStub):
     list_all_sessions: _aio.UnaryUnaryMultiCallable[_request_response_pb2.Request, _session_manager_pb2.AllActiveSessions]  # type: ignore[assignment]
     list_all_configs: _aio.UnaryUnaryMultiCallable[_request_response_pb2.Request, _session_manager_pb2.AllConfigKeys]  # type: ignore[assignment]
     load_session: _aio.UnaryUnaryMultiCallable[_session_manager_pb2.LoadSessionRequest, _session_manager_pb2.LoadSessionResponse]  # type: ignore[assignment]
+    send_log: _aio.UnaryUnaryMultiCallable[_common_pb2.SendLogRequest, _common_pb2.SendLogResponse]  # type: ignore[assignment]
 
 class SessionManagerServicer(metaclass=_abc_1.ABCMeta):
     @_abc_1.abstractmethod
@@ -74,5 +77,12 @@ class SessionManagerServicer(metaclass=_abc_1.ABCMeta):
         request: _session_manager_pb2.LoadSessionRequest,
         context: _ServicerContext,
     ) -> _typing.Union[_session_manager_pb2.LoadSessionResponse, _abc.Awaitable[_session_manager_pb2.LoadSessionResponse]]: ...
+
+    @_abc_1.abstractmethod
+    def send_log(
+        self,
+        request: _common_pb2.SendLogRequest,
+        context: _ServicerContext,
+    ) -> _typing.Union[_common_pb2.SendLogResponse, _abc.Awaitable[_common_pb2.SendLogResponse]]: ...
 
 def add_SessionManagerServicer_to_server(servicer: SessionManagerServicer, server: _typing.Union[_grpc.Server, _aio.Server]) -> None: ...
