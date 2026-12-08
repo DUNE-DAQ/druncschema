@@ -42,6 +42,7 @@ message AllActiveSessions {
 
 message LoadSessionRequest {
   ConfigKey config_key = 1;
+  string name = 2;
 }
 
 message LoadSessionResponse {
