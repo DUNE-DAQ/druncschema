@@ -13,6 +13,9 @@ service SessionManager {
   rpc list_all_configs  (Request) returns (AllConfigKeys) {}
   rpc load_session      (LoadSessionRequest) returns (LoadSessionResponse) {}
   rpc send_log          (SendLogRequest) returns (SendLogResponse) {}
+
+  rpc boot_run_control (BootRunControlRequest) returns (Response) {}
+  rpc terminate_run_control (TerminateRunControlRequest) returns (Response) {}
 }
 
 message ConfigKey {
@@ -31,6 +34,7 @@ message ActiveSession {
   string name = 1;
   string user = 2;
   ConfigKey config_key = 3;
+  optional string run_control_address = 4;
 }
 
 message AllActiveSessions {
@@ -42,6 +46,16 @@ message AllActiveSessions {
 
 message LoadSessionRequest {
   ConfigKey config_key = 1;
+}
+
+message BootRunControlRequest {
+  Token token = 1;
+  string session_id = 2;
+}
+
+message TerminateRunControlRequest {
+  Token token = 1;
+  string session_id = 2;
 }
 
 message LoadSessionResponse {
