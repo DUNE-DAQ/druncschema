@@ -14,8 +14,8 @@ service SessionManager {
   rpc load_session      (LoadSessionRequest) returns (LoadSessionResponse) {}
   rpc send_log          (SendLogRequest) returns (SendLogResponse) {}
 
-  rpc boot_run_control (BootRunControlRequest) returns (Response) {}
-  rpc terminate_run_control (TerminateRunControlRequest) returns (Response) {}
+  rpc provision_rc (ProvisionRCRequest) returns (ProvisionRCResponse) {}
+  rpc deprovision_rc (DeprovisionRCRequest) returns (DeprovisionRCResponse) {}
 }
 
 message ConfigKey {
@@ -48,14 +48,26 @@ message LoadSessionRequest {
   ConfigKey config_key = 1;
 }
 
-message BootRunControlRequest {
+message ProvisionRCRequest {
   Token token = 1;
   string session_id = 2;
 }
 
-message TerminateRunControlRequest {
+message ProvisionRCResponse {
+  string name = 1;
+  Token token = 2;
+  ResponseFlag flag = 4;
+}
+
+message DeprovisionRCRequest {
   Token token = 1;
   string session_id = 2;
+}
+
+message DeprovisionRCResponse {
+  string name = 1;
+  Token token = 2;
+  ResponseFlag flag = 4;
 }
 
 message LoadSessionResponse {
