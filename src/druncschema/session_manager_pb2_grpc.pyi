@@ -39,6 +39,8 @@ class SessionManagerStub:
     list_all_configs: _grpc.UnaryUnaryMultiCallable[_request_response_pb2.Request, _session_manager_pb2.AllConfigKeys]
     load_session: _grpc.UnaryUnaryMultiCallable[_session_manager_pb2.LoadSessionRequest, _session_manager_pb2.LoadSessionResponse]
     send_log: _grpc.UnaryUnaryMultiCallable[_common_pb2.SendLogRequest, _common_pb2.SendLogResponse]
+    provision_rc: _grpc.UnaryUnaryMultiCallable[_session_manager_pb2.ProvisionRCRequest, _session_manager_pb2.ProvisionRCResponse]
+    deprovision_rc: _grpc.UnaryUnaryMultiCallable[_session_manager_pb2.DeprovisionRCRequest, _session_manager_pb2.DeprovisionRCResponse]
 
 @_typing.type_check_only
 class SessionManagerAsyncStub(SessionManagerStub):
@@ -48,6 +50,8 @@ class SessionManagerAsyncStub(SessionManagerStub):
     list_all_configs: _aio.UnaryUnaryMultiCallable[_request_response_pb2.Request, _session_manager_pb2.AllConfigKeys]  # type: ignore[assignment]
     load_session: _aio.UnaryUnaryMultiCallable[_session_manager_pb2.LoadSessionRequest, _session_manager_pb2.LoadSessionResponse]  # type: ignore[assignment]
     send_log: _aio.UnaryUnaryMultiCallable[_common_pb2.SendLogRequest, _common_pb2.SendLogResponse]  # type: ignore[assignment]
+    provision_rc: _aio.UnaryUnaryMultiCallable[_session_manager_pb2.ProvisionRCRequest, _session_manager_pb2.ProvisionRCResponse]  # type: ignore[assignment]
+    deprovision_rc: _aio.UnaryUnaryMultiCallable[_session_manager_pb2.DeprovisionRCRequest, _session_manager_pb2.DeprovisionRCResponse]  # type: ignore[assignment]
 
 class SessionManagerServicer(metaclass=_abc_1.ABCMeta):
     @_abc_1.abstractmethod
@@ -84,5 +88,19 @@ class SessionManagerServicer(metaclass=_abc_1.ABCMeta):
         request: _common_pb2.SendLogRequest,
         context: _ServicerContext,
     ) -> _typing.Union[_common_pb2.SendLogResponse, _abc.Awaitable[_common_pb2.SendLogResponse]]: ...
+
+    @_abc_1.abstractmethod
+    def provision_rc(
+        self,
+        request: _session_manager_pb2.ProvisionRCRequest,
+        context: _ServicerContext,
+    ) -> _typing.Union[_session_manager_pb2.ProvisionRCResponse, _abc.Awaitable[_session_manager_pb2.ProvisionRCResponse]]: ...
+
+    @_abc_1.abstractmethod
+    def deprovision_rc(
+        self,
+        request: _session_manager_pb2.DeprovisionRCRequest,
+        context: _ServicerContext,
+    ) -> _typing.Union[_session_manager_pb2.DeprovisionRCResponse, _abc.Awaitable[_session_manager_pb2.DeprovisionRCResponse]]: ...
 
 def add_SessionManagerServicer_to_server(servicer: SessionManagerServicer, server: _typing.Union[_grpc.Server, _aio.Server]) -> None: ...

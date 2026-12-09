@@ -62,6 +62,16 @@ class SessionManagerStub(object):
                 request_serializer=druncschema_dot_common__pb2.SendLogRequest.SerializeToString,
                 response_deserializer=druncschema_dot_common__pb2.SendLogResponse.FromString,
                 _registered_method=True)
+        self.provision_rc = channel.unary_unary(
+                '/dunedaq.druncschema.session_manager.SessionManager/provision_rc',
+                request_serializer=druncschema_dot_session__manager__pb2.ProvisionRCRequest.SerializeToString,
+                response_deserializer=druncschema_dot_session__manager__pb2.ProvisionRCResponse.FromString,
+                _registered_method=True)
+        self.deprovision_rc = channel.unary_unary(
+                '/dunedaq.druncschema.session_manager.SessionManager/deprovision_rc',
+                request_serializer=druncschema_dot_session__manager__pb2.DeprovisionRCRequest.SerializeToString,
+                response_deserializer=druncschema_dot_session__manager__pb2.DeprovisionRCResponse.FromString,
+                _registered_method=True)
 
 
 class SessionManagerServicer(object):
@@ -97,6 +107,18 @@ class SessionManagerServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def provision_rc(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def deprovision_rc(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_SessionManagerServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -124,6 +146,16 @@ def add_SessionManagerServicer_to_server(servicer, server):
                     servicer.send_log,
                     request_deserializer=druncschema_dot_common__pb2.SendLogRequest.FromString,
                     response_serializer=druncschema_dot_common__pb2.SendLogResponse.SerializeToString,
+            ),
+            'provision_rc': grpc.unary_unary_rpc_method_handler(
+                    servicer.provision_rc,
+                    request_deserializer=druncschema_dot_session__manager__pb2.ProvisionRCRequest.FromString,
+                    response_serializer=druncschema_dot_session__manager__pb2.ProvisionRCResponse.SerializeToString,
+            ),
+            'deprovision_rc': grpc.unary_unary_rpc_method_handler(
+                    servicer.deprovision_rc,
+                    request_deserializer=druncschema_dot_session__manager__pb2.DeprovisionRCRequest.FromString,
+                    response_serializer=druncschema_dot_session__manager__pb2.DeprovisionRCResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -261,6 +293,60 @@ class SessionManager(object):
             '/dunedaq.druncschema.session_manager.SessionManager/send_log',
             druncschema_dot_common__pb2.SendLogRequest.SerializeToString,
             druncschema_dot_common__pb2.SendLogResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def provision_rc(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/dunedaq.druncschema.session_manager.SessionManager/provision_rc',
+            druncschema_dot_session__manager__pb2.ProvisionRCRequest.SerializeToString,
+            druncschema_dot_session__manager__pb2.ProvisionRCResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def deprovision_rc(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/dunedaq.druncschema.session_manager.SessionManager/deprovision_rc',
+            druncschema_dot_session__manager__pb2.DeprovisionRCRequest.SerializeToString,
+            druncschema_dot_session__manager__pb2.DeprovisionRCResponse.FromString,
             options,
             channel_credentials,
             insecure,

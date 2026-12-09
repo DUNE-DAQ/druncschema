@@ -28,7 +28,7 @@ from druncschema import token_pb2 as druncschema_dot_token__pb2
 from druncschema import common_pb2 as druncschema_dot_common__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n!druncschema/session_manager.proto\x12#dunedaq.druncschema.session_manager\x1a\"druncschema/request_response.proto\x1a\x1d\x64runcschema/description.proto\x1a\x17\x64runcschema/token.proto\x1a\x18\x64runcschema/common.proto\"-\n\tConfigKey\x12\x0c\n\x04\x66ile\x18\x01 \x01(\t\x12\x12\n\nsession_id\x18\x02 \x01(\t\"\xbe\x01\n\rAllConfigKeys\x12\x0c\n\x04name\x18\x01 \x01(\t\x12)\n\x05token\x18\x02 \x01(\x0b\x32\x1a.dunedaq.druncschema.Token\x12\x43\n\x0b\x63onfig_keys\x18\x03 \x03(\x0b\x32..dunedaq.druncschema.session_manager.ConfigKey\x12/\n\x04\x66lag\x18\x04 \x01(\x0e\x32!.dunedaq.druncschema.ResponseFlag\"o\n\rActiveSession\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0c\n\x04user\x18\x02 \x01(\t\x12\x42\n\nconfig_key\x18\x03 \x01(\x0b\x32..dunedaq.druncschema.session_manager.ConfigKey\"\xca\x01\n\x11\x41llActiveSessions\x12\x0c\n\x04name\x18\x01 \x01(\t\x12)\n\x05token\x18\x02 \x01(\x0b\x32\x1a.dunedaq.druncschema.Token\x12K\n\x0f\x61\x63tive_sessions\x18\x03 \x03(\x0b\x32\x32.dunedaq.druncschema.session_manager.ActiveSession\x12/\n\x04\x66lag\x18\x04 \x01(\x0e\x32!.dunedaq.druncschema.ResponseFlag\"X\n\x12LoadSessionRequest\x12\x42\n\nconfig_key\x18\x01 \x01(\x0b\x32..dunedaq.druncschema.session_manager.ConfigKey\"Z\n\x13LoadSessionResponse\x12\x43\n\x07session\x18\x01 \x01(\x0b\x32\x32.dunedaq.druncschema.session_manager.ActiveSession2\x92\x04\n\x0eSessionManager\x12L\n\x08\x64\x65scribe\x12\x1c.dunedaq.druncschema.Request\x1a .dunedaq.druncschema.Description\"\x00\x12k\n\x11list_all_sessions\x12\x1c.dunedaq.druncschema.Request\x1a\x36.dunedaq.druncschema.session_manager.AllActiveSessions\"\x00\x12\x66\n\x10list_all_configs\x12\x1c.dunedaq.druncschema.Request\x1a\x32.dunedaq.druncschema.session_manager.AllConfigKeys\"\x00\x12\x83\x01\n\x0cload_session\x12\x37.dunedaq.druncschema.session_manager.LoadSessionRequest\x1a\x38.dunedaq.druncschema.session_manager.LoadSessionResponse\"\x00\x12W\n\x08send_log\x12#.dunedaq.druncschema.SendLogRequest\x1a$.dunedaq.druncschema.SendLogResponse\"\x00\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n!druncschema/session_manager.proto\x12#dunedaq.druncschema.session_manager\x1a\"druncschema/request_response.proto\x1a\x1d\x64runcschema/description.proto\x1a\x17\x64runcschema/token.proto\x1a\x18\x64runcschema/common.proto\"-\n\tConfigKey\x12\x0c\n\x04\x66ile\x18\x01 \x01(\t\x12\x12\n\nsession_id\x18\x02 \x01(\t\"\xbe\x01\n\rAllConfigKeys\x12\x0c\n\x04name\x18\x01 \x01(\t\x12)\n\x05token\x18\x02 \x01(\x0b\x32\x1a.dunedaq.druncschema.Token\x12\x43\n\x0b\x63onfig_keys\x18\x03 \x03(\x0b\x32..dunedaq.druncschema.session_manager.ConfigKey\x12/\n\x04\x66lag\x18\x04 \x01(\x0e\x32!.dunedaq.druncschema.ResponseFlag\"\xa9\x01\n\rActiveSession\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0c\n\x04user\x18\x02 \x01(\t\x12\x42\n\nconfig_key\x18\x03 \x01(\x0b\x32..dunedaq.druncschema.session_manager.ConfigKey\x12 \n\x13run_control_address\x18\x04 \x01(\tH\x00\x88\x01\x01\x42\x16\n\x14_run_control_address\"\xca\x01\n\x11\x41llActiveSessions\x12\x0c\n\x04name\x18\x01 \x01(\t\x12)\n\x05token\x18\x02 \x01(\x0b\x32\x1a.dunedaq.druncschema.Token\x12K\n\x0f\x61\x63tive_sessions\x18\x03 \x03(\x0b\x32\x32.dunedaq.druncschema.session_manager.ActiveSession\x12/\n\x04\x66lag\x18\x04 \x01(\x0e\x32!.dunedaq.druncschema.ResponseFlag\"X\n\x12LoadSessionRequest\x12\x42\n\nconfig_key\x18\x01 \x01(\x0b\x32..dunedaq.druncschema.session_manager.ConfigKey\"S\n\x12ProvisionRCRequest\x12)\n\x05token\x18\x01 \x01(\x0b\x32\x1a.dunedaq.druncschema.Token\x12\x12\n\nsession_id\x18\x02 \x01(\t\"\x7f\n\x13ProvisionRCResponse\x12\x0c\n\x04name\x18\x01 \x01(\t\x12)\n\x05token\x18\x02 \x01(\x0b\x32\x1a.dunedaq.druncschema.Token\x12/\n\x04\x66lag\x18\x04 \x01(\x0e\x32!.dunedaq.druncschema.ResponseFlag\"U\n\x14\x44\x65provisionRCRequest\x12)\n\x05token\x18\x01 \x01(\x0b\x32\x1a.dunedaq.druncschema.Token\x12\x12\n\nsession_id\x18\x02 \x01(\t\"\x81\x01\n\x15\x44\x65provisionRCResponse\x12\x0c\n\x04name\x18\x01 \x01(\t\x12)\n\x05token\x18\x02 \x01(\x0b\x32\x1a.dunedaq.druncschema.Token\x12/\n\x04\x66lag\x18\x04 \x01(\x0e\x32!.dunedaq.druncschema.ResponseFlag\"Z\n\x13LoadSessionResponse\x12\x43\n\x07session\x18\x01 \x01(\x0b\x32\x32.dunedaq.druncschema.session_manager.ActiveSession2\xa4\x06\n\x0eSessionManager\x12L\n\x08\x64\x65scribe\x12\x1c.dunedaq.druncschema.Request\x1a .dunedaq.druncschema.Description\"\x00\x12k\n\x11list_all_sessions\x12\x1c.dunedaq.druncschema.Request\x1a\x36.dunedaq.druncschema.session_manager.AllActiveSessions\"\x00\x12\x66\n\x10list_all_configs\x12\x1c.dunedaq.druncschema.Request\x1a\x32.dunedaq.druncschema.session_manager.AllConfigKeys\"\x00\x12\x83\x01\n\x0cload_session\x12\x37.dunedaq.druncschema.session_manager.LoadSessionRequest\x1a\x38.dunedaq.druncschema.session_manager.LoadSessionResponse\"\x00\x12W\n\x08send_log\x12#.dunedaq.druncschema.SendLogRequest\x1a$.dunedaq.druncschema.SendLogResponse\"\x00\x12\x83\x01\n\x0cprovision_rc\x12\x37.dunedaq.druncschema.session_manager.ProvisionRCRequest\x1a\x38.dunedaq.druncschema.session_manager.ProvisionRCResponse\"\x00\x12\x89\x01\n\x0e\x64\x65provision_rc\x12\x39.dunedaq.druncschema.session_manager.DeprovisionRCRequest\x1a:.dunedaq.druncschema.session_manager.DeprovisionRCResponse\"\x00\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -39,14 +39,22 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_CONFIGKEY']._serialized_end=237
   _globals['_ALLCONFIGKEYS']._serialized_start=240
   _globals['_ALLCONFIGKEYS']._serialized_end=430
-  _globals['_ACTIVESESSION']._serialized_start=432
-  _globals['_ACTIVESESSION']._serialized_end=543
-  _globals['_ALLACTIVESESSIONS']._serialized_start=546
-  _globals['_ALLACTIVESESSIONS']._serialized_end=748
-  _globals['_LOADSESSIONREQUEST']._serialized_start=750
-  _globals['_LOADSESSIONREQUEST']._serialized_end=838
-  _globals['_LOADSESSIONRESPONSE']._serialized_start=840
-  _globals['_LOADSESSIONRESPONSE']._serialized_end=930
-  _globals['_SESSIONMANAGER']._serialized_start=933
-  _globals['_SESSIONMANAGER']._serialized_end=1463
+  _globals['_ACTIVESESSION']._serialized_start=433
+  _globals['_ACTIVESESSION']._serialized_end=602
+  _globals['_ALLACTIVESESSIONS']._serialized_start=605
+  _globals['_ALLACTIVESESSIONS']._serialized_end=807
+  _globals['_LOADSESSIONREQUEST']._serialized_start=809
+  _globals['_LOADSESSIONREQUEST']._serialized_end=897
+  _globals['_PROVISIONRCREQUEST']._serialized_start=899
+  _globals['_PROVISIONRCREQUEST']._serialized_end=982
+  _globals['_PROVISIONRCRESPONSE']._serialized_start=984
+  _globals['_PROVISIONRCRESPONSE']._serialized_end=1111
+  _globals['_DEPROVISIONRCREQUEST']._serialized_start=1113
+  _globals['_DEPROVISIONRCREQUEST']._serialized_end=1198
+  _globals['_DEPROVISIONRCRESPONSE']._serialized_start=1201
+  _globals['_DEPROVISIONRCRESPONSE']._serialized_end=1330
+  _globals['_LOADSESSIONRESPONSE']._serialized_start=1332
+  _globals['_LOADSESSIONRESPONSE']._serialized_end=1422
+  _globals['_SESSIONMANAGER']._serialized_start=1425
+  _globals['_SESSIONMANAGER']._serialized_end=2229
 # @@protoc_insertion_point(module_scope)
