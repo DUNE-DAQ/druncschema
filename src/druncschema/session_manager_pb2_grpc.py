@@ -62,15 +62,15 @@ class SessionManagerStub(object):
                 request_serializer=druncschema_dot_common__pb2.SendLogRequest.SerializeToString,
                 response_deserializer=druncschema_dot_common__pb2.SendLogResponse.FromString,
                 _registered_method=True)
-        self.boot_run_control = channel.unary_unary(
-                '/dunedaq.druncschema.session_manager.SessionManager/boot_run_control',
-                request_serializer=druncschema_dot_session__manager__pb2.BootRunControlRequest.SerializeToString,
-                response_deserializer=druncschema_dot_request__response__pb2.Response.FromString,
+        self.provision_rc = channel.unary_unary(
+                '/dunedaq.druncschema.session_manager.SessionManager/provision_rc',
+                request_serializer=druncschema_dot_session__manager__pb2.ProvisionRCRequest.SerializeToString,
+                response_deserializer=druncschema_dot_session__manager__pb2.ProvisionRCResponse.FromString,
                 _registered_method=True)
-        self.terminate_run_control = channel.unary_unary(
-                '/dunedaq.druncschema.session_manager.SessionManager/terminate_run_control',
-                request_serializer=druncschema_dot_session__manager__pb2.TerminateRunControlRequest.SerializeToString,
-                response_deserializer=druncschema_dot_request__response__pb2.Response.FromString,
+        self.deprovision_rc = channel.unary_unary(
+                '/dunedaq.druncschema.session_manager.SessionManager/deprovision_rc',
+                request_serializer=druncschema_dot_session__manager__pb2.DeprovisionRCRequest.SerializeToString,
+                response_deserializer=druncschema_dot_session__manager__pb2.DeprovisionRCResponse.FromString,
                 _registered_method=True)
 
 
@@ -107,13 +107,13 @@ class SessionManagerServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def boot_run_control(self, request, context):
+    def provision_rc(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def terminate_run_control(self, request, context):
+    def deprovision_rc(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -147,15 +147,15 @@ def add_SessionManagerServicer_to_server(servicer, server):
                     request_deserializer=druncschema_dot_common__pb2.SendLogRequest.FromString,
                     response_serializer=druncschema_dot_common__pb2.SendLogResponse.SerializeToString,
             ),
-            'boot_run_control': grpc.unary_unary_rpc_method_handler(
-                    servicer.boot_run_control,
-                    request_deserializer=druncschema_dot_session__manager__pb2.BootRunControlRequest.FromString,
-                    response_serializer=druncschema_dot_request__response__pb2.Response.SerializeToString,
+            'provision_rc': grpc.unary_unary_rpc_method_handler(
+                    servicer.provision_rc,
+                    request_deserializer=druncschema_dot_session__manager__pb2.ProvisionRCRequest.FromString,
+                    response_serializer=druncschema_dot_session__manager__pb2.ProvisionRCResponse.SerializeToString,
             ),
-            'terminate_run_control': grpc.unary_unary_rpc_method_handler(
-                    servicer.terminate_run_control,
-                    request_deserializer=druncschema_dot_session__manager__pb2.TerminateRunControlRequest.FromString,
-                    response_serializer=druncschema_dot_request__response__pb2.Response.SerializeToString,
+            'deprovision_rc': grpc.unary_unary_rpc_method_handler(
+                    servicer.deprovision_rc,
+                    request_deserializer=druncschema_dot_session__manager__pb2.DeprovisionRCRequest.FromString,
+                    response_serializer=druncschema_dot_session__manager__pb2.DeprovisionRCResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -304,7 +304,7 @@ class SessionManager(object):
             _registered_method=True)
 
     @staticmethod
-    def boot_run_control(request,
+    def provision_rc(request,
             target,
             options=(),
             channel_credentials=None,
@@ -317,9 +317,9 @@ class SessionManager(object):
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/dunedaq.druncschema.session_manager.SessionManager/boot_run_control',
-            druncschema_dot_session__manager__pb2.BootRunControlRequest.SerializeToString,
-            druncschema_dot_request__response__pb2.Response.FromString,
+            '/dunedaq.druncschema.session_manager.SessionManager/provision_rc',
+            druncschema_dot_session__manager__pb2.ProvisionRCRequest.SerializeToString,
+            druncschema_dot_session__manager__pb2.ProvisionRCResponse.FromString,
             options,
             channel_credentials,
             insecure,
@@ -331,7 +331,7 @@ class SessionManager(object):
             _registered_method=True)
 
     @staticmethod
-    def terminate_run_control(request,
+    def deprovision_rc(request,
             target,
             options=(),
             channel_credentials=None,
@@ -344,9 +344,9 @@ class SessionManager(object):
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/dunedaq.druncschema.session_manager.SessionManager/terminate_run_control',
-            druncschema_dot_session__manager__pb2.TerminateRunControlRequest.SerializeToString,
-            druncschema_dot_request__response__pb2.Response.FromString,
+            '/dunedaq.druncschema.session_manager.SessionManager/deprovision_rc',
+            druncschema_dot_session__manager__pb2.DeprovisionRCRequest.SerializeToString,
+            druncschema_dot_session__manager__pb2.DeprovisionRCResponse.FromString,
             options,
             channel_credentials,
             insecure,
