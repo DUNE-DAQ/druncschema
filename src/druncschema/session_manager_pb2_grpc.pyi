@@ -39,6 +39,8 @@ class SessionManagerStub:
     list_all_configs: _grpc.UnaryUnaryMultiCallable[_request_response_pb2.Request, _session_manager_pb2.AllConfigKeys]
     load_session: _grpc.UnaryUnaryMultiCallable[_session_manager_pb2.LoadSessionRequest, _session_manager_pb2.LoadSessionResponse]
     send_log: _grpc.UnaryUnaryMultiCallable[_common_pb2.SendLogRequest, _common_pb2.SendLogResponse]
+    boot_run_control: _grpc.UnaryUnaryMultiCallable[_session_manager_pb2.BootRunControlRequest, _request_response_pb2.Response]
+    terminate_run_control: _grpc.UnaryUnaryMultiCallable[_session_manager_pb2.TerminateRunControlRequest, _request_response_pb2.Response]
 
 @_typing.type_check_only
 class SessionManagerAsyncStub(SessionManagerStub):
@@ -48,6 +50,8 @@ class SessionManagerAsyncStub(SessionManagerStub):
     list_all_configs: _aio.UnaryUnaryMultiCallable[_request_response_pb2.Request, _session_manager_pb2.AllConfigKeys]  # type: ignore[assignment]
     load_session: _aio.UnaryUnaryMultiCallable[_session_manager_pb2.LoadSessionRequest, _session_manager_pb2.LoadSessionResponse]  # type: ignore[assignment]
     send_log: _aio.UnaryUnaryMultiCallable[_common_pb2.SendLogRequest, _common_pb2.SendLogResponse]  # type: ignore[assignment]
+    boot_run_control: _aio.UnaryUnaryMultiCallable[_session_manager_pb2.BootRunControlRequest, _request_response_pb2.Response]  # type: ignore[assignment]
+    terminate_run_control: _aio.UnaryUnaryMultiCallable[_session_manager_pb2.TerminateRunControlRequest, _request_response_pb2.Response]  # type: ignore[assignment]
 
 class SessionManagerServicer(metaclass=_abc_1.ABCMeta):
     @_abc_1.abstractmethod
@@ -84,5 +88,19 @@ class SessionManagerServicer(metaclass=_abc_1.ABCMeta):
         request: _common_pb2.SendLogRequest,
         context: _ServicerContext,
     ) -> _typing.Union[_common_pb2.SendLogResponse, _abc.Awaitable[_common_pb2.SendLogResponse]]: ...
+
+    @_abc_1.abstractmethod
+    def boot_run_control(
+        self,
+        request: _session_manager_pb2.BootRunControlRequest,
+        context: _ServicerContext,
+    ) -> _typing.Union[_request_response_pb2.Response, _abc.Awaitable[_request_response_pb2.Response]]: ...
+
+    @_abc_1.abstractmethod
+    def terminate_run_control(
+        self,
+        request: _session_manager_pb2.TerminateRunControlRequest,
+        context: _ServicerContext,
+    ) -> _typing.Union[_request_response_pb2.Response, _abc.Awaitable[_request_response_pb2.Response]]: ...
 
 def add_SessionManagerServicer_to_server(servicer: SessionManagerServicer, server: _typing.Union[_grpc.Server, _aio.Server]) -> None: ...

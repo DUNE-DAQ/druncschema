@@ -79,8 +79,10 @@ class ActiveSession(_message.Message):
     NAME_FIELD_NUMBER: _builtins.int
     USER_FIELD_NUMBER: _builtins.int
     CONFIG_KEY_FIELD_NUMBER: _builtins.int
+    RUN_CONTROL_ADDRESS_FIELD_NUMBER: _builtins.int
     name: _builtins.str
     user: _builtins.str
+    run_control_address: _builtins.str
     @_builtins.property
     def config_key(self) -> Global___ConfigKey: ...
     def __init__(
@@ -89,12 +91,15 @@ class ActiveSession(_message.Message):
         name: _builtins.str = ...,
         user: _builtins.str = ...,
         config_key: Global___ConfigKey | None = ...,
+        run_control_address: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["config_key", b"config_key"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["_run_control_address", b"_run_control_address", "config_key", b"config_key", "run_control_address", b"run_control_address"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["config_key", b"config_key", "name", b"name", "user", b"user"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["_run_control_address", b"_run_control_address", "config_key", b"config_key", "name", b"name", "run_control_address", b"run_control_address", "user", b"user"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    def WhichOneof(self, oneof_group: _Never) -> None: ...
+    _WhichOneofReturnType__run_control_address: _TypeAlias = _typing.Literal["run_control_address"]  # noqa: Y015
+    _WhichOneofArgType__run_control_address: _TypeAlias = _typing.Literal["_run_control_address", b"_run_control_address"]  # noqa: Y015
+    def WhichOneof(self, oneof_group: _WhichOneofArgType__run_control_address) -> _WhichOneofReturnType__run_control_address | None: ...
 
 Global___ActiveSession: _TypeAlias = ActiveSession  # noqa: Y015
 
@@ -147,6 +152,52 @@ class LoadSessionRequest(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___LoadSessionRequest: _TypeAlias = LoadSessionRequest  # noqa: Y015
+
+@_typing.final
+class BootRunControlRequest(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    TOKEN_FIELD_NUMBER: _builtins.int
+    SESSION_ID_FIELD_NUMBER: _builtins.int
+    session_id: _builtins.str
+    @_builtins.property
+    def token(self) -> _token_pb2.Token: ...
+    def __init__(
+        self,
+        *,
+        token: _token_pb2.Token | None = ...,
+        session_id: _builtins.str = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["token", b"token"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["session_id", b"session_id", "token", b"token"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___BootRunControlRequest: _TypeAlias = BootRunControlRequest  # noqa: Y015
+
+@_typing.final
+class TerminateRunControlRequest(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    TOKEN_FIELD_NUMBER: _builtins.int
+    SESSION_ID_FIELD_NUMBER: _builtins.int
+    session_id: _builtins.str
+    @_builtins.property
+    def token(self) -> _token_pb2.Token: ...
+    def __init__(
+        self,
+        *,
+        token: _token_pb2.Token | None = ...,
+        session_id: _builtins.str = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["token", b"token"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["session_id", b"session_id", "token", b"token"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___TerminateRunControlRequest: _TypeAlias = TerminateRunControlRequest  # noqa: Y015
 
 @_typing.final
 class LoadSessionResponse(_message.Message):
